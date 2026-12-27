@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+.pnp.*
+
+# Next.js
+.next/
+.next-dev/
+out/
+build/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Tooling / local state
+.vercel/
+.DS_Store
+*.log
+*.tsbuildinfo
+coverage/
