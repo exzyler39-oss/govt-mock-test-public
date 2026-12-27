@@ -1,21 +1,67 @@
 # GOVT MOCK TEST
 
-GOVT MOCK TEST is a web-based platform for competitive-exam preparation and mock-test practice.
+GOVT MOCK TEST is a web-based platform for competitive-exam preparation and mock-test practice built with Next.js, React, TypeScript, Tailwind CSS, and Supabase.
 
-## Public release status
+## Main capabilities
 
-This repository has been created as the clean public-release destination. The application source code is **not yet published**: it is undergoing a separate security and portability review before any source snapshot is uploaded. The original development repository remains private, and its Git history is not copied here.
+- Exam catalogue and exam-specific navigation.
+- Timed mock tests, instructions, submissions, and detailed results.
+- Topic-wise practice with difficulty filtering (`Easy`, `Medium`, `Hard`, `All Levels`) and chapter-wise previous-year question workflows.
+- Custom paper creation (automatic and manual paper builder).
+- Student profiles, exam preferences, notifications, and saved questions.
+- Server-verified subscription checkout and Razorpay webhook integration.
+- Referral coupons, wallet ledger, Play Together rooms, and RBAC-protected admin/support workflows.
 
-## Planned technology
+## Technology
 
-- Next.js / React / TypeScript
-- Tailwind CSS
-- Supabase for authentication and data services
-- Razorpay for payment processing
+- Next.js 16 (App Router)
+- React 19
+- TypeScript
+- Tailwind CSS 4
+- Supabase (PostgreSQL, Auth, Realtime, and Storage)
+- Razorpay server-side SDK (Test Mode compatible)
 
-## Security and configuration
+## Local development
 
-Never commit `.env` files, API keys, database credentials, service-role keys, payment secrets, user data, database dumps, or production deployment configuration. A placeholder-only environment template and a verified local setup guide will be added only after the source review.
+Prerequisites:
+
+- Node.js compatible with Next.js 16 (`24.x` / `20.x+`) and `npm`
+- An isolated development Supabase project
+
+1. Install dependencies:
+
+```bash
+npm ci
+```
+
+2. Copy `.env.example` to `.env.local` and configure credentials for your own development Supabase and Razorpay Test Mode instances:
+
+```bash
+cp .env.example .env.local
+```
+
+Never commit real `.env*` files, secret keys, or production credentials.
+
+3. Start the development server:
+
+```bash
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+Available scripts:
+
+- `npm run dev` — start the Next.js development server.
+- `npm run dev:dev` — start the isolated development-environment wrapper using `.env.dev.local`.
+- `npm run lint` — run ESLint.
+- `npm run build` — build for production.
+
+## Security and database safety
+
+- Review `supabase/migrations/` carefully against your own development Supabase instance before applying schema migrations. Production-only hotfixes and internal operational SQL scripts are excluded from this repository.
+- Privileged Supabase operations (`SUPABASE_SECRET_KEY`) and payment verification (`RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`) execute strictly server-side.
+- Report suspected security issues privately as described in [SECURITY.md](SECURITY.md).
 
 ## License
 
@@ -23,7 +69,7 @@ No open-source license has been selected or granted yet. Until the project owner
 
 ## Contributions
 
-Contribution guidance is in [CONTRIBUTING.md](CONTRIBUTING.md). Security issues should be reported privately as described in [SECURITY.md](SECURITY.md).
+Contribution guidance is in [CONTRIBUTING.md](CONTRIBUTING.md). Security issues should be reported privately as described in [SECURITY.md](SECURITY.md). Audit notes for this snapshot are tracked in [docs/RELEASE_AUDIT.md](docs/RELEASE_AUDIT.md).
 
 ## Maintainer
 

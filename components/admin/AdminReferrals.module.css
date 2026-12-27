@@ -1,0 +1,140 @@
+.page {
+  display: grid;
+  gap: 20px;
+}
+
+.metricsGrid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tabButton {
+  position: relative;
+  overflow: hidden;
+  background: var(--admin-panel-raised, rgba(255, 255, 255, 0.04));
+  border: 1px solid var(--admin-border, rgba(255, 255, 255, 0.12));
+  border-radius: 10px;
+  color: var(--admin-muted, #9aa8bb);
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 600;
+  padding: 8px 14px;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tabButton:hover {
+    color: var(--admin-text, #f2f5fa);
+    border-color: var(--admin-border-strong, rgba(255, 255, 255, 0.22));
+  }
+}
+
+.tabButtonActive {
+  background: transparent;
+  border-color: var(--admin-accent-strong, #38bdf8);
+  color: var(--admin-text, #f2f5fa);
+}
+
+.tabActivePill {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--admin-accent-soft, rgba(56, 189, 248, 0.14));
+  border-radius: 9px;
+}
+
+.tabLabel {
+  position: relative;
+  z-index: 1;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.searchForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  flex: 1;
+  max-width: 440px;
+}
+
+.formGrid {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.fieldLabel {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--admin-muted, #9aa8bb);
+}
+
+.fieldHint {
+  font-size: 0.75rem;
+  color: var(--admin-subtle, #718096);
+}
+
+.checkboxRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--admin-border, rgba(255, 255, 255, 0.12));
+  font-size: 0.875rem;
+}
+
+.flagList {
+  display: grid;
+  gap: 10px;
+}
+
+.flagItem {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.08);
+}
+
+.inlineActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+}
+
+.subtext {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--admin-subtle, #718096);
+}
